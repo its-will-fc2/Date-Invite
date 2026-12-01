@@ -128,14 +128,14 @@
       <button class="no" id="noBtn">No</button>
     </div>
     <div class="countdown" id="cd1"></div>
-    <p class="tiny">(choose wisely, Mochi is watching 👀)</p>
+    <p class="tiny">(choose wisely, Mew is watching 👀)</p>
   </section>
 
   <!-- SCREEN 2: confirmed -->
   <section class="screen" id="s-done">
     <div class="pixel" id="doneBanner">It's super effective!</div>
     <div class="mascot" id="mascot3"></div>
-    <h1 id="yayTitle">It's a date! 💞</h1>
+    <h1 id="yayTitle">Yayyyyy! It's a date! 💞</h1>
     <p class="sub" id="yayText">You just made my whole week 🥹<br>Dress comfy, and I'll see you after work!</p>
     <div class="ticket">
       <h3>★ OFFICIAL DATE TICKET ★</h3>
@@ -151,7 +151,7 @@
       <button class="ghost" id="againBtn">↺ Start over</button>
     </div>
     <div class="countdown" id="cd2"></div>
-    <p class="tiny" id="shotHint">psst... screenshot this ticket and send it to <span class="hisName"></span> 📸</p>
+    <p class="tiny" id="shotHint">psst... screenshot this ticket and send it to Will for a FREE kiss!<span class="hisName"></span> 📸</p>
   </section>
 
 </main>
@@ -164,16 +164,16 @@ const CONFIG = {
   yourName: "Will",
   yourPhone: "",          // e.g. "+15195551234" — enables the "send my answer" text button
   dateISO: "2026-12-08",  // Tuesday, Dec 8th 2026
-  startTime: "17:30",     // roughly when you'll see her after work (24h) — used for countdown + calendar
-  endTime: "21:30",
+  startTime: "21:30",     // roughly when you'll see her after work (24h) — used for countdown + calendar
+  endTime: "01:00",
   location: "",           // optional, shows up in the calendar invite
-  mascotImage: MASCOT_IMG // built-in image; set to "" for Mochi, or a file path like "mascot.png"
+  mascotImage: MASCOT_IMG // built-in image; set to "" for Mew, or a file path like "mascot.png"
 };
 /* ======================================= */
 
 const $ = id => document.getElementById(id);
 
-/* ---------- original mascot "Mochi" (SVG) ---------- */
+/* ---------- original mascot "Mew" (SVG) ---------- */
 function mochi(mood="happy"){
   const eyes = {
     happy:`<ellipse cx="72" cy="92" rx="7" ry="9" fill="#5a2342"/><ellipse cx="128" cy="92" rx="7" ry="9" fill="#5a2342"/>
@@ -248,14 +248,14 @@ function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show")
   clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200);}
 
 /* ---------- boop mascot ---------- */
-const boops=["boop! 💗","hehe that tickles","Mochi used CHARM! It's super effective!","pick yes pls 🥺","*happy wiggle*"];
+const boops=["boop! 💗","hehe that tickles","Mew used CHARM! It's super effective!","pick yes pls 🥺","*happy wiggle*"];
 $("mascot1").addEventListener("click",()=>{
   const m=$("mascot1"); m.classList.remove("wiggle"); void m.offsetWidth; m.classList.add("wiggle");
   toast(boops[Math.floor(Math.random()*boops.length)]);
 });
 
 /* ---------- the "No" button that refuses to be clicked ---------- */
-const noLines=["No","Are you sure?","Really sure??","Think again!","Mochi is crying 🥺","Last chance...",
+const noLines=["No","Are you sure?","Really sure??","Think again!","Mew is crying 🥺","Last chance...",
   "You're breaking my heart 💔","Pretty please?","Error 404: No not found","okay fine just press yes"];
 let noCount=0, yesScale=1;
 const noBtn=$("noBtn"), yesBtn=$("yesBtn");
@@ -293,7 +293,7 @@ function sayYes(abs){
   if(abs){
     $("doneBanner").textContent="A critical hit!! 💥";
     $("yayTitle").textContent="ABSOLUTELY?!? 😭💖";
-    $("yayText").innerHTML="Okay WOW, enthusiasm noted and treasured forever.<br>Dress comfy, and I'll see you after work!";
+    $("yayText").innerHTML="Oh WOW, You wanna go on a date with ME?.<br>Dress comfy, and I'll see you after work princess!";
   }
   $("tWho").textContent = `${CONFIG.herName || "You"} & ${CONFIG.yourName} 💕`;
   if(!CONFIG.yourPhone){ $("textBtn").style.display="none"; }
